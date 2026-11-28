@@ -2,6 +2,7 @@
 // rendering. One job per function; the deals live in data.js.
 
 import { DEALS, CATEGORIES, STORES, CHECKED_DATE, discountPct, savingUsd, verdict } from "./data.js";
+import { artFor } from "./art.js";
 
 const view = document.getElementById("view");
 const qInput = document.getElementById("q");
@@ -36,25 +37,9 @@ function totalSavings() {
   return DEALS.reduce((sum, d) => sum + savingUsd(d), 0);
 }
 
-// ---------- product art: simple line drawings, one per category ----------
-
-const ART = {
-  TVs: '<rect x="12" y="18" width="76" height="50" rx="4"/><line x1="50" y1="68" x2="50" y2="80"/><line x1="34" y1="80" x2="66" y2="80"/><line x1="22" y1="28" x2="78" y2="28"/>',
-  Laptops: '<rect x="16" y="14" width="68" height="46" rx="4"/><path d="M8 72 L20 60 L80 60 L92 72 Z"/><line x1="44" y1="66" x2="56" y2="66"/>',
-  Headphones: '<path d="M22 62 V46 a28 28 0 0 1 56 0 V62"/><rect x="16" y="58" width="14" height="24" rx="6"/><rect x="70" y="58" width="14" height="24" rx="6"/>',
-  Tablets: '<rect x="26" y="10" width="48" height="80" rx="6"/><line x1="36" y1="22" x2="64" y2="22"/><circle cx="50" cy="80" r="3"/>',
-  Gaming: '<path d="M28 34 h44 a14 14 0 0 1 14 14 v10 a12 12 0 0 1 -20 9 l-6 -6 h-20 l-6 6 a12 12 0 0 1 -20 -9 V48 a14 14 0 0 1 14 -14 Z"/><path d="M34 48 h12 M40 42 v12"/><circle cx="64" cy="46" r="3"/><circle cx="70" cy="54" r="3"/>',
-  Kitchen: '<path d="M24 40 h52 v22 a10 10 0 0 1 -10 10 H34 a10 10 0 0 1 -10 -10 Z"/><path d="M24 40 h-8 M76 40 h8"/><path d="M38 32 h24"/><line x1="50" y1="32" x2="50" y2="26"/>',
-  Home: '<rect x="38" y="12" width="24" height="40" rx="6"/><path d="M50 52 v14"/><rect x="30" y="66" width="40" height="14" rx="4"/><path d="M62 22 h14 a10 10 0 0 1 10 10 v18"/>',
-  Toys: '<rect x="14" y="54" width="26" height="26" rx="3"/><rect x="44" y="54" width="26" height="26" rx="3"/><rect x="29" y="22" width="26" height="26" rx="3"/><circle cx="42" cy="35" r="4"/>',
-  Wearables: '<circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="12"/><path d="M42 32 L46 14 h8 l4 18 M42 68 L46 86 h8 l4 -18"/><line x1="50" y1="50" x2="50" y2="42"/><line x1="50" y1="50" x2="57" y2="50"/>',
-  "E-Readers": '<path d="M50 26 C40 18 24 18 16 24 V78 C24 72 40 72 50 80 C60 72 76 72 84 78 V24 C76 18 60 18 50 26 Z"/><line x1="50" y1="26" x2="50" y2="80"/>',
-};
-
-function artFor(category) {
-  const inner = ART[category] || ART.TVs;
-  return `<svg viewBox="0 0 100 100" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-}
+// ---------- product art ----------
+// Detailed per-product SVG drawings live in art.js (one drawing per deal,
+// all drawn by hand for this site). artFor(deal) returns the full <svg>.
 
 // ---------- state from the address bar ----------
 
@@ -115,7 +100,7 @@ function cardHtml(deal) {
   return `
   <li>
     <article class="deal-card" data-slug="${esc(deal.slug)}" tabindex="0" role="link" aria-label="${esc(deal.name)}">
-      <div class="art">${artFor(deal.category)}</div>
+      <div class="art">${artFor(deal)}</div>
       <div class="deal-body">
         <div class="row-top">
           <span class="cat-tag">${esc(deal.category)}</span>
@@ -174,7 +159,7 @@ function renderDetail(slug) {
   view.innerHTML = `
     <a class="back-link" href="#/">← Back to all deals</a>
     <article class="detail">
-      <div class="art">${artFor(deal.category)}</div>
+      <div class="art">${artFor(deal)}</div>
       <div class="detail-body">
         <div class="row-top">
           <span class="cat-tag">${esc(deal.category)}</span>
