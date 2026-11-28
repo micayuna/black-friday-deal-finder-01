@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Beacon — Black Friday Deal Finder 2026</title>
+<meta name="description" content="35 real Black Friday and Cyber Monday deals from Amazon, Best Buy, Walmart and Target. Every price checked on 28 Nov 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23b45309'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Black Friday &amp; Cyber Monday 2026</p>
+    <h1>Deal Beacon</h1>
+    <p class="tagline">Real deals, checked by hand — no invented prices, no stale sales.</p>
+    <dl class="stats" id="stats">
+      <div><dt>Deals</dt><dd id="stat-deals">–</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">–</dd></div>
+      <div><dt>Categories</dt><dd id="stat-cats">–</dd></div>
+      <div><dt>Total savings</dt><dd id="stat-savings">–</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toolbar" aria-label="Find deals">
+  <div class="toolbar-inner">
+    <label class="search-box">
+      <span class="visually-hidden">Search deals</span>
+      <input id="q" type="search" placeholder="Search products, brands, stores…" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="category"></select>
+    </label>
+    <label>Store
+      <select id="store"></select>
+    </label>
+    <label>Min. discount
+      <select id="discount">
+        <option value="0">Any discount</option>
+        <option value="25">25% off or more</option>
+        <option value="50">50% off or more</option>
+        <option value="60">60% off or more</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="discount">Biggest discount</option>
+        <option value="saving">Biggest saving ($)</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+</nav>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <h2>How these deals were checked</h2>
+  <p>Every price on this page was checked on <strong>28 Nov 2026</strong> — on the store's own
+  product page, or in a named deals roundup that names the store. Each deal card shows where its
+  price was read. The usual price is the store's own list price from that same source. Deals whose
+  price could not be verified were left out.</p>
+  <h2>Is it really a deal?</h2>
+  <p>Each deal carries a plain verdict from its discount alone:
+  <strong>Strong deal</strong> means half price or better, <strong>Good deal</strong> means a solid
+  cut of 25% or more, and <strong>Modest deal</strong> means a real but small cut. A big percentage
+  on a small item is still a small saving — the dollar saving is shown next to every price.</p>
+  <p class="sources">Sources: iClarified Black Friday roundup (27 Nov 2026) · TechRadar Best Buy
+  roundup (checked 28 Nov 2026) · Walmart product pages (checked live 28 Nov 2026) · Target product
+  pages (checked 28 Nov 2026; usual prices per Passion for Savings, 28 Nov 2026).</p>
+  <p class="fineprint">Deal Beacon is an independent finder. Prices can change; the store page is
+  the final word. Product pictures are simple drawings made for this site — no store photos are used.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
