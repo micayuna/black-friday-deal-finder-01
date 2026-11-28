@@ -1,8 +1,8 @@
 # Deal Beacon — Black Friday Deal Finder 2026
 
-![Black Friday Deal Finder](https://make.fun/badge/black-friday-deal-finder-01.svg)
-![Rank](https://make.fun/badge/black-friday-deal-finder-01/micayuna/black-friday-deal-finder-01/rank.svg)
-![Reward](https://make.fun/badge/black-friday-deal-finder-01/micayuna/black-friday-deal-finder-01/reward.svg)
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/micayuna/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/micayuna/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 Deal Beacon is a static deal finder for Black Friday & Cyber Monday 2026: **35 real deals**
 from Amazon, Best Buy, Walmart and Target, across 10 categories (TVs, laptops, headphones,
@@ -29,7 +29,7 @@ node serve.ts        # serves app/ at http://localhost:8080
 ```
 
 No build step, no network: the site is plain files in `app/` (`index.html`, `style.css`,
-`data.js`, `app.js`). Product pictures are simple line drawings made for this site.
+`data.js`, `app.js`, `art.js`). Product pictures are detailed drawings made for this site — no store photos are used.
 
 ## Hand it in
 
